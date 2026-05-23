@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Asociaciones</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f0f4f8; color: #33475b; margin: 40px auto; max-width: 900px; }
+        h1 { color: #5c7c99; text-align: center; }
+        .navbar { background-color: #b8d4e3; padding: 15px; text-align: center; margin-bottom: 30px; border-radius: 6px; }
+        .navbar a { margin: 0 15px; text-decoration: none; color: #2a3c4d; font-weight: bold; }
+        .navbar a:hover { color: #ffffff; }
+        .btn-agregar { display: inline-block; background-color: #a3c2df; color: #2a3c4d; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; background-color: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden; }
+        th { background-color: #b8d4e3; color: #2a3c4d; padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #e1e8ed; }
+    </style>
+</head>
+<body>
+    
+    <div class="navbar">
+        <a th:href="@{/clubes}">🛡️ Clubes</a>
+        <a th:href="@{/jugadores}">🏃 Jugadores</a>
+        <a th:href="@{/entrenadores}">📋 Entrenadores</a>
+        <a th:href="@{/asociaciones}">🏢 Asociaciones</a>
+    </div>
+
+    <h1>Panel de Administración: Asociaciones</h1>
+    <a th:href="@{/asociaciones/nuevo}" class="btn-agregar">+ Agregar Nueva Asociación</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>País / Región</th>
+                <th>Presidente</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="asociacion : ${asociaciones}">
+                <td th:text="${asociacion.id}"></td>
+                <td th:text="${asociacion.nombre}"></td>
+                <td th:text="${asociacion.pais}"></td>
+                <td th:text="${asociacion.presidente}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Principal</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f0f4f8; color: #33475b; margin: 40px auto; max-width: 1100px; padding: 0 20px; }
+        h1 { color: #5c7c99; text-align: center; font-size: 2.5em; margin-bottom: 10px; }
+        
+        /* Barra de navegación */
+        .navbar { background-color: #b8d4e3; padding: 15px; text-align: center; margin-bottom: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .navbar a { margin: 0 15px; text-decoration: none; color: #2a3c4d; font-weight: bold; font-size: 1.1em; transition: color 0.3s; }
+        .navbar a:hover { color: #ffffff; }
+
+        /* Cuadrícula del Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+        }
+
+        /* Diseño de cada tarjeta (Card) */
+        .card {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid #a3c2df;
+        }
+
+        .card h2 { color: #5c7c99; margin-top: 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px;}
+        .card h2 span { background-color: #e1e8ed; color: #2a3c4d; padding: 5px 10px; border-radius: 20px; font-size: 0.7em; }
+        
+        .btn-gestion { background-color: #a3c2df; color: #2a3c4d; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 0.8em; font-weight: bold;}
+
+        /* Tablas miniatura */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9em; }
+        th { background-color: #f4f8fa; color: #5c7c99; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #e1e8ed; }
+    </style>
+</head>
+<body>
+    
+    <div class="navbar">
+        <a th:href="@{/dashboard}">🏠 General</a>
+        <a th:href="@{/clubes}">🛡️ Clubes</a>
+        <a th:href="@{/jugadores}">🏃 Jugadores</a>
+        <a th:href="@{/entrenadores}">📋 Entrenadores</a>
+        <a th:href="@{/asociaciones}">🏢 Asociaciones</a>
+        <a th:href="@{/competiciones}">🏆 Competiciones</a>
+    </div>
+
+    <h1>Visión General del Sistema</h1>
+
+    <div class="dashboard-grid">
+        
+        <div class="card">
+            <h2>🛡️ Clubes <a th:href="@{/clubes}" class="btn-gestion">Gestionar</a></h2>
+            <table>
+                <tr><th>ID</th><th>Entrenador</th><th>Asociación</th></tr>
+                <tr th:each="club : ${clubes}">
+                    <td th:text="${club.id}"></td>
+                    <td th:text="${club.entrenador != null ? club.entrenador.nombre : 'N/A'}"></td>
+                    <td th:text="${club.asociacion != null ? club.asociacion.nombre : 'N/A'}"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>🏃 Jugadores <a th:href="@{/jugadores}" class="btn-gestion">Gestionar</a></h2>
+            <table>
+                <tr><th>Nombre</th><th>Núm</th><th>Club</th></tr>
+                <tr th:each="jugador : ${jugadores}">
+                    <td th:text="${jugador.nombre + ' ' + jugador.apellido}"></td>
+                    <td th:text="${jugador.numero}"></td>
+                    <td th:text="${jugador.club != null ? 'Club ' + jugador.club.id : 'Libre'}"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>📋 Entrenadores <a th:href="@{/entrenadores}" class="btn-gestion">Gestionar</a></h2>
+            <table>
+                <tr><th>Nombre</th><th>Edad</th><th>Nac.</th></tr>
+                <tr th:each="ent : ${entrenadores}">
+                    <td th:text="${ent.nombre + ' ' + ent.apellido}"></td>
+                    <td th:text="${ent.edad}"></td>
+                    <td th:text="${ent.nacionalidad}"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>🏢 Asociaciones <a th:href="@{/asociaciones}" class="btn-gestion">Gestionar</a></h2>
+            <table>
+                <tr><th>Nombre</th><th>País</th><th>Presidente</th></tr>
+                <tr th:each="aso : ${asociaciones}">
+                    <td th:text="${aso.nombre}"></td>
+                    <td th:text="${aso.pais}"></td>
+                    <td th:text="${aso.presidente}"></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

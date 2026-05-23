@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Clubes</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #33475b; margin: 40px auto; max-width: 900px; }
+        h1 { color: #5c7c99; text-align: center; }
+        
+        /* Barra de navegación */
+        .navbar { background-color: #b8d4e3; padding: 15px; text-align: center; margin-bottom: 30px; border-radius: 6px; }
+        .navbar a { margin: 0 15px; text-decoration: none; color: #2a3c4d; font-weight: bold; }
+        .navbar a:hover { color: #ffffff; }
+
+        .btn-agregar { display: inline-block; background-color: #a3c2df; color: #2a3c4d; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 20px; transition: 0.3s; }
+        .btn-agregar:hover { background-color: #8bb3d6; }
+        
+        table { width: 100%; border-collapse: collapse; background-color: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden; }
+        th { background-color: #b8d4e3; color: #2a3c4d; padding: 15px; text-align: left; text-transform: uppercase; font-size: 14px; }
+        td { padding: 12px 15px; border-bottom: 1px solid #e1e8ed; }
+        tr:hover { background-color: #f4f8fa; }
+        
+        .accion-link { text-decoration: none; color: #6a95b8; font-weight: bold; margin-right: 10px; }
+        .accion-link:hover { color: #4a7598; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    
+	<div class="navbar">
+	    <a th:href="@{/clubes}">🛡️ Clubes</a>
+	    <a th:href="@{/jugadores}">🏃 Jugadores</a>
+	    <a th:href="@{/entrenadores}">📋 Entrenadores</a>
+	    <a th:href="@{/asociaciones}">🏢 Asociaciones</a>
+	    <a th:href="@{/competiciones}">🏆 Competiciones</a>
+	</div>
+
+    <h1>Panel de Administración: Clubes</h1>
+    
+    <a th:href="@{/clubes/nuevo}" class="btn-agregar">+ Agregar Nuevo Club</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+				<th>Nombre del Club</th>
+                <th>Entrenador</th>
+                <th>Asociación</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+		<tbody>
+		            <tr th:each="club : ${clubes}">
+		                <td th:text="${club.id}"></td>
+		                <td th:text="${club.nombre}"></td> <td th:text="${club.entrenador != null ? club.entrenador.nombre + ' ' + club.entrenador.apellido : 'Sin entrenador'}"></td>
+		                <td th:text="${club.asociacion != null ? club.asociacion.nombre : 'Sin asociación'}"></td>
+		                <td>
+		                    <a href="#" class="accion-link">Editar</a> 
+		                    <a href="#" class="accion-link" style="color: #d98cb3;">Eliminar</a>
+		                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
