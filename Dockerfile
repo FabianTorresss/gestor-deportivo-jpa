@@ -1,5 +1,5 @@
 # 1. Usamos una imagen oficial de Java 17 (ajusta si usas Java 21)
-FROM eclipse-temurin:17-jdk-alpine
+FROM eclipse-temurin:25-jdk-alpine
 
 # 2. Exponemos el puerto que configuraste
 EXPOSE 8117
