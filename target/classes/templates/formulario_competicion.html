@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Competición</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f0f4f8; color: #33475b; margin: 40px auto; max-width: 500px; }
+        .formulario-caja { background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h2 { color: #5c7c99; margin-top: 0; }
+        label { font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; border: 1px solid #e1e8ed; border-radius: 4px; box-sizing: border-box; }
+        .btn-guardar { background-color: #a3c2df; color: #2a3c4d; padding: 12px; border: none; border-radius: 6px; font-weight: bold; width: 100%; margin-top: 20px; cursor: pointer; }
+        .btn-cancelar { display: block; text-align: center; margin-top: 15px; color: #d98cb3; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="formulario-caja">
+        <h2>Registrar Nueva Competición</h2>
+        
+        <form th:action="@{/competiciones/guardar}" method="POST" th:object="${competicion}">
+            
+            <label>Nombre del Torneo / Copa:</label>
+            <input type="text" th:field="*{nombre}" placeholder="Ej: Copa Libertadores" required />
+
+            <label>Monto del Premio:</label>
+            <input type="number" th:field="*{montoPremio}" placeholder="Ej: 500000" required />
+
+            <label>Fecha de Inicio:</label>
+            <input type="date" th:field="*{fechaInicio}" required />
+
+            <label>Fecha de Fin:</label>
+            <input type="date" th:field="*{fechaFin}" required />
+
+            <button type="submit" class="btn-guardar">Guardar Competición</button>
+            <a th:href="@{/competiciones}" class="btn-cancelar">Cancelar</a>
+        </form>
+    </div>
+
+</body>
+</html>
